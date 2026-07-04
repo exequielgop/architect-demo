@@ -4,7 +4,7 @@ resource "aws_sqs_queue" "dlq" {
   message_retention_seconds = 1209600 # 14 days
 
   kms_master_key_id                 = aws_kms_key.sqs.key_id
-  kms_data_key_reuse_period_seconds = 300
+  kms_data_key_reuse_period_seconds = 60
 
   tags = {
     Name = "poc-380290fc-dlq"
